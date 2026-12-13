@@ -148,7 +148,14 @@ const loadMedia = m => {
 // start loading well before an image scrolls into view, so it is ready when the visitor gets there
 const mediaIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { mediaIO.unobserve(e.target); loadMedia(e.target); } }), { rootMargin: '900px 300px' }) : null;
 function hydrateMedia(root = document) {
-  $$('.media[data-src]:not([data-h])', root).forEach(m => { m.dataset.h = 1; mediaIO && !seenMedia.has(m.dataset.src) ? mediaIO.observe(m) : loadMedia(m); });
+  // images on (or just below) the first screen start downloading at once, so they are ready when the loader opens;
+  // the rest wait until they come near the viewport
+  const near = innerHeight + 900;
+  $$('.media[data-src]:not([data-h])', root).forEach(m => {
+    m.dataset.h = 1;
+    const r = m.getBoundingClientRect();
+    if (!mediaIO || seenMedia.has(m.dataset.src) || (r.width && r.top < near && r.bottom > -300)) loadMedia(m); else mediaIO.observe(m);
+  });
 }
 
 /* ---------- Labels & partner logos ---------- */
@@ -331,42 +338,98 @@ function renderChrome() {
   document.body.insertAdjacentHTML('beforeend', footer);
 }
 
-/* ---------- Loader ---------- */
-/* Shown once per visit (first page only). Every later page opens instantly. */
+/* ---------- Loader ----------
+   A security-camera "boot" on every page load:
+     viewfinder corners draw in → the falcon logo pulls into focus → the orange swoosh wraps around it
+     → status + percentage count up (REC light and a live clock, like a CCTV overlay) → "System secure"
+     → the screen opens like a camera iris and the page appears.
+   Full length (~2.6 s) on the first visit and on every reload; a quicker cut (~1.2 s) when moving between pages.
+   The percentage follows real loading: it never reaches 100% before the fonts, the page and its main images are ready
+   (capped, so a slow network never keeps the visitor waiting more than ~4.5 s).
+   The <head> of every page adds html.fe-boot, which keeps the page hidden until this loader covers it (no flash). */
 function runLoader() {
+  const root = document.documentElement;
+  let fired = false;
   const ready = () => {
-    document.documentElement.classList.add('is-ready');
+    if (fired) return; fired = true;
+    root.classList.add('is-ready');
     document.dispatchEvent(new CustomEvent('fe:ready'));
   };
   // fire after the page scripts (deferred) have rendered their content
   const whenDom = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
-  if (reduced || sessionStorage.getItem('fe_loaded')) { whenDom(() => requestAnimationFrame(ready)); return; }
+  const nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+  const full = !sessionStorage.getItem('fe_loaded') || !nav || nav.type === 'reload' || nav.type === 'navigate' && !document.referrer.startsWith(location.origin);
+  const K = full ? 1 : .45;                                   // time scale of every step
+  const MIN = reduced ? 700 : full ? 2600 : 1150;             // shortest time on screen (ms)
+  const BN = root.lang === 'bn';
+  const STEPS = BN
+    ? [[0, 'ক্যামেরা চালু হচ্ছে'], [34, '4G · Wi-Fi সংযোগ হচ্ছে'], [68, 'নাইট ভিশন প্রস্তুত'], [100, 'সিস্টেম সুরক্ষিত']]
+    : [[0, 'Initialising cameras'], [34, 'Connecting 4G · Wi-Fi'], [68, 'Night vision ready'], [100, 'System secure']];
 
   const el = document.createElement('div');
-  el.className = 'loader';
+  el.className = 'loader' + (full ? '' : ' loader--quick');
+  el.style.setProperty('--k', K);
   el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = `<div class="loader__in">
+  el.setAttribute('data-no-i18n', '');
+  el.innerHTML = `
+    <div class="loader__grid"></div>
+    <div class="loader__stage">
+      <span class="lf lf--tl"></span><span class="lf lf--tr"></span><span class="lf lf--bl"></span><span class="lf lf--br"></span>
+      <div class="loader__hud loader__hud--top"><span class="ld-rec"><i></i>REC</span><span class="ld-cam">CAM 01</span><span class="ld-clock"></span></div>
       <div class="loader__logo">
         <img class="loader__swoosh" src="assets/brand/loader-swoosh.webp" alt="">
         <img class="loader__mark" src="assets/brand/loader-mark.webp" alt="">
+        <i class="loader__scan"></i>
       </div>
-      <div class="loader__line"><i></i></div>
+      <div class="loader__hud loader__hud--bottom"><span class="ld-status"><i></i><em>${STEPS[0][1]}</em></span><span class="ld-pct">0%</span></div>
+      <div class="loader__bar"><i></i></div>
     </div>`;
   document.body.prepend(el);
   document.body.classList.add('is-loading');
-  const t0 = performance.now(), MIN = 650;
-  // wait for the web fonts (so text doesn't jump), never for images, and never longer than 2.2 s
-  const fonts = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 2200))]);
+  root.classList.remove('fe-boot');
+
+  const $c = el.querySelector('.ld-clock'), $p = el.querySelector('.ld-pct'), $s = el.querySelector('.ld-status em'), bar = el.querySelector('.loader__bar i');
+  const pad = n => String(n).padStart(2, '0');
+  const clock = () => { const d = new Date(); $c.textContent = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`; };
+  clock(); const clockT = setInterval(clock, 1000);
+
+  // what "loaded" means: fonts, the page itself, and the first images (each capped)
+  const cap = ms => new Promise(r => setTimeout(r, ms));
+  const fonts = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), cap(2500)]);
   const dom = new Promise(r => whenDom(r));
-  Promise.all([fonts, dom]).then(() => {
+  const loaded = Promise.race([new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true })), cap(MIN + 1900)]);
+  let gate = false;
+  Promise.all([fonts, dom, loaded]).then(() => { gate = true; });
+
+  const t0 = performance.now(), ease = t => 1 - Math.pow(1 - t, 2.2);
+  let shown = 0, step = 0, done = false;
+  const frame = now => {
+    if (done) return;
+    const tp = Math.min(1, (now - t0) / MIN);
+    const target = (gate ? ease(tp) : Math.min(.92, ease(tp))) * 100;
+    shown += (target - shown) * .18;
+    if (target - shown < .4) shown = target;
+    const pct = Math.floor(shown);
+    $p.textContent = pct + '%';
+    bar.style.transform = `scaleX(${shown / 100})`;
+    while (step < STEPS.length - 1 && pct >= STEPS[step + 1][0]) { step++; $s.textContent = STEPS[step][1]; }
+    if (gate && tp >= 1 && pct >= 100) return finish();
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+
+  function finish() {
+    done = true;
+    el.classList.add('is-secure');
     setTimeout(() => {
+      clearInterval(clockT);
       sessionStorage.setItem('fe_loaded', 1);
-      el.classList.add('is-done');
+      el.classList.add('is-done');               // iris opens
       document.body.classList.remove('is-loading');
-      ready();
-      setTimeout(() => el.remove(), 900);
-    }, Math.max(0, MIN - (performance.now() - t0)));
-  });
+      ready();                                    // hero animations start while the iris opens
+      setTimeout(() => el.remove(), 1300);
+    }, reduced ? 150 : 420 * K + 120);
+  }
 }
 
 /* ---------- Smooth scroll ---------- */
