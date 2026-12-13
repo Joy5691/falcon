@@ -77,9 +77,10 @@ Extra angles are optional: save `<id>-2.webp`, `-3`, `-4` and they appear as thu
 
 Folder: `assets/images/site/`
 
-### 1. `hero-main.webp`: Home hero (most important image) · **1200 × 1100**
-Shown inside a dark frame with camera HUD text in the corners, so keep the corners calm and the product centered.
-(Until added, the hero shows a cut-out of the XW1-AEU solar camera.)
+### 1. ~~`hero-main.webp`~~: **not used any more**
+The home hero now shows the transparent cut-out `assets/images/cutouts/xw1-aeu.webp` standing directly on the page
+background (one scene, no photo box). To change the hero camera, replace that cut-out with another transparent
+WebP of about 800 × 900 px. The prompt below is kept only in case you want a campaign photo for ads or social media.
 > Cinematic dusk photo of the solar 4G PTZ camera from the reference image mounted on a pole at a gate, camera
 > centered. Deep navy blue atmosphere (#061634), soft blue light, a warm orange (#FCA830) sunset rim light on the
 > solar panel and camera edge, tiny bokeh lights behind. Premium security brand campaign, dark empty corners. No text.

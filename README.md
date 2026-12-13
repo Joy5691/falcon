@@ -64,7 +64,9 @@ The home page also has **Our work** (installation gallery + customer reviews). O
   - `wallets`: bKash / Nagad / Rocket shown at checkout and in the footer.
   - `orderApi`: optional link to your order system so tracking shows live status (see `assets/js/support.js`).
 - **Colors, fonts, spacing:** `assets/css/style.css` (`:root` variables)
-- **Images:** see `docs/IMAGE-GUIDE.md` (drop files with the given names, nothing else to change)
+- **Images:** see `docs/IMAGE-GUIDE.md` (drop files with the given names). Two speed rules:
+  - every product photo also needs a 480 px wide copy with the same name in `assets/images/products/sm/` (cards and lists load that small copy)
+  - when you add a website photo to `assets/images/site/` (our-work photos, solar-farm, mega-solar-promo), add its file name to `IMG.siteReady` in `assets/js/data.js`; until then the site shows the stand-in picture straight away
 - **Logo files:** `assets/brand/` (exported from `_originals/brand/FALCON LOGO LAST.psd`); partner logos in `assets/brand/partners/`
 - **Tab icon:** `assets/brand/favicon.svg` shows a white falcon on dark browser tabs and a blue one on light tabs; `falcon-icon.png` is the fallback
 

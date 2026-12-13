@@ -114,13 +114,25 @@ const media = (src, { label = '', icon: ic = 'image', cls = '', alt = '', alt2 =
   </div>`;
 
 const seenMedia = new Set(); // images already shown once appear instantly when a widget re-renders
+/* Speed:
+   - product photos have a 480 px copy in products/sm/; it is used whenever the image is shown small (cards, lists)
+   - site photos that are not in IMG.siteReady yet go straight to their fallback, so there is no failed request first */
+const SM_RE = /^(assets\/images\/products\/)([^/]+\.webp)$/;
+const pickSrc = (m, src) => {
+  if (!src) return src;
+  const site = src.match(/^assets\/images\/site\/(.+)$/);
+  if (site && m.dataset.fb && !(window.IMG?.siteReady || []).includes(site[1])) { m.classList.add('is-fb'); src = m.dataset.fb; }
+  const sm = src.match(SM_RE);
+  if (sm) { const w = (m.getBoundingClientRect().width || 300) * Math.min(devicePixelRatio || 1, 2); if (w <= 520) return sm[1] + 'sm/' + sm[2]; }
+  return src;
+};
 const loadMedia = m => {
   if (seenMedia.has(m.dataset.src)) m.classList.add('is-instant');
   const img = new Image();
   img.alt = m.dataset.alt || '';
   img.decoding = 'async';
   // optional fallback image (e.g. a product cut-out until the lifestyle photo is supplied)
-  img.onerror = () => { if (m.dataset.fb && !m.classList.contains('is-fb')) { m.classList.add('is-fb'); img.src = m.dataset.fb; } };
+  img.onerror = () => { if (m.dataset.fb && !m.classList.contains('is-fb')) { m.classList.add('is-fb'); img.src = pickSrc(m, m.dataset.fb); } };
   img.onload = () => {
     m.prepend(img);
     if (m.classList.contains('is-instant')) m.classList.add('is-loaded'); else requestAnimationFrame(() => m.classList.add('is-loaded'));
@@ -128,12 +140,13 @@ const loadMedia = m => {
     if (m.dataset.altSrc) {
       const i2 = new Image(); i2.alt = '';
       i2.onload = () => { img.after(i2); m.classList.add('has-alt'); };
-      i2.src = m.dataset.altSrc;
+      i2.src = pickSrc(m, m.dataset.altSrc);
     }
   };
-  img.src = m.dataset.src;
+  img.src = pickSrc(m, m.dataset.src);
 };
-const mediaIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { mediaIO.unobserve(e.target); loadMedia(e.target); } }), { rootMargin: '400px 0px' }) : null;
+// start loading well before an image scrolls into view, so it is ready when the visitor gets there
+const mediaIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { mediaIO.unobserve(e.target); loadMedia(e.target); } }), { rootMargin: '900px 300px' }) : null;
 function hydrateMedia(root = document) {
   $$('.media[data-src]:not([data-h])', root).forEach(m => { m.dataset.h = 1; mediaIO && !seenMedia.has(m.dataset.src) ? mediaIO.observe(m) : loadMedia(m); });
 }
@@ -341,7 +354,7 @@ function runLoader() {
     </div>`;
   document.body.prepend(el);
   document.body.classList.add('is-loading');
-  const t0 = performance.now(), MIN = 1150;
+  const t0 = performance.now(), MIN = 650;
   // wait for the web fonts (so text doesn't jump), never for images, and never longer than 2.2 s
   const fonts = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 2200))]);
   const dom = new Promise(r => whenDom(r));
@@ -389,7 +402,7 @@ const lockScroll = on => { if (lenis) on ? lenis.stop() : lenis.start(); documen
 /* ---------- Scroll effects ---------- */
 function initScrollFx() {
   // Kept cheap on purpose: no layout reads while scrolling, and classes/styles are only written when they change.
-  const header = $('#header'), toTop = $('.to-top'), ring = $('.to-top circle'), topbar = $('.topbar'), root = document.documentElement;
+  const header = $('#header'), toTop = $('.to-top'), ring = $('.to-top circle'), topbar = $('.topbar'), root = document.documentElement, mega = $('.mega');
   let last = 0, topH = 0, headH = 0, docH = 0, megaTop = -1, st = {};
   const measure = () => { topH = topbar ? topbar.offsetHeight : 0; headH = header.offsetHeight; docH = root.scrollHeight - innerHeight; megaTop = -1; };
   const set = (k, v, fn) => { if (st[k] !== v) { st[k] = v; fn(v); } };
@@ -403,7 +416,8 @@ function initScrollFx() {
     set('top', y > 700, v => toTop.classList.toggle('is-shown', v));
     if (st.top) ring.style.strokeDashoffset = 132 - 132 * (docH > 0 ? Math.min(1, y / docH) : 0);
     const mt = Math.max(0, topH - y) + headH;
-    if (mt !== megaTop) { megaTop = mt; root.style.setProperty('--mega-top', mt + 'px'); }
+    // set on the menu itself, not on <html>: changing a variable on the root restyles the whole page (a visible hitch)
+    if (mt !== megaTop) { megaTop = mt; if (mega) mega.style.top = mt + 'px'; }
   };
   measure();
   addEventListener('resize', () => { measure(); onScroll(); }, { passive: true });

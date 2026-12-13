@@ -72,11 +72,16 @@ window.CONFIG = {
 
 /* Image path helper. Product photos: assets/images/products/<id>-1.webp (-2, -3, -4 for extra angles).
    Transparent cut-outs (used as stand-ins on dark or circular frames until the lifestyle photos arrive):
-   assets/images/cutouts/<id>.webp. Only xw1-aeu and g4q3-u exist. */
+   assets/images/cutouts/<id>.webp. Only xw1-aeu and g4q3-u exist.
+   Speed: every product photo also needs a 480 px copy in assets/images/products/sm/ (same file name).
+   Cards and lists load that small copy; the big one is only used on the product page. */
 window.IMG = {
   product: (id, n = 1) => `assets/images/products/${id}-${n}.webp`,
   cutout: (id) => `assets/images/cutouts/${id}.webp`,
-  site: (name) => `assets/images/site/${name}`
+  site: (name) => `assets/images/site/${name}`,
+  /* Website photos you have added to assets/images/site/. Until a name is listed here, the site shows its
+     stand-in picture straight away (no wasted request). Example: ['work-1.webp', 'work-2.webp', 'solar-farm.webp'] */
+  siteReady: []
 };
 
 /* Product partners. Shown by LOGO everywhere on the site (never as text in specs).

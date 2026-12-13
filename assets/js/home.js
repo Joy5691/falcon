@@ -250,7 +250,7 @@ function sees(c, px, py) {
   if (Math.abs(ang) > LENS[c.lens].fov / 2) return false;
   return cast(c.x, c.y, dx / dist, dy / dist, dist) >= dist - .5;
 }
-const lensName = l => l === 2.9 ? 'Wide 2.9 mm' : l + ' mm';
+const lensName = l => l + ' mm';
 const metres = px => Math.round(px / PXM);
 function render() {
   const cones = $('#cones', svg), nodes = $('#nodes', svg), gaps = $('#gaps', svg);

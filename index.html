@@ -13,6 +13,7 @@
 <meta property="og:image" content="assets/images/site/og-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="283x283" href="assets/brand/falcon-icon.png"><link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg"><link rel="apple-touch-icon" href="assets/brand/falcon-icon.png">
+<link rel="preload" as="image" href="assets/images/cutouts/xw1-aeu.webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/brand/loader-mark.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@96..125,600..900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -35,9 +36,11 @@
       <div class="hero__partners" data-reveal style="--d:.45s"><small>Official product partners</small><div id="heroPartners"></div></div>
     </div>
 
-    <a class="hero__show" id="heroShow" href="product.html?id=xw1-aeu" data-reveal="fade" style="--d:.15s">
-      <svg class="hero__orbit" viewBox="0 0 600 600" aria-hidden="true"><defs><linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#fca830" stop-opacity="0"/><stop offset=".3" stop-color="#fca830"/><stop offset=".7" stop-color="#fca830"/><stop offset="1" stop-color="#fca830" stop-opacity="0"/></linearGradient></defs><ellipse cx="300" cy="300" rx="286" ry="140" fill="none" stroke="url(#og)" stroke-width="9" stroke-linecap="round" transform="rotate(-14 300 300)" stroke-dasharray="640 300"/></svg>
-      <div class="media" data-src="assets/images/site/hero-main.webp" data-fb="assets/images/cutouts/xw1-aeu.webp" data-alt="Falcon Eye 5MP solar 4G security camera"><div class="media__ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="6" width="16" height="8" rx="2"/><path d="M6 8 2 7v6l4-1"/><path d="M15 14v3h3v3"/></svg><span>hero-main.webp</span></div></div>
+    <!-- one scene: the camera stands on the hero background itself (no card), with the brand orbit behind it -->
+    <a class="hero__show" id="heroShow" href="product.html?id=xw1-aeu" aria-label="Solar 4G camera XW1-AEU">
+      <svg class="hero__orbit" viewBox="0 0 600 600" aria-hidden="true"><defs><linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#fca830" stop-opacity="0"/><stop offset=".25" stop-color="#fca830"/><stop offset=".75" stop-color="#fca830"/><stop offset="1" stop-color="#fca830" stop-opacity="0"/></linearGradient></defs><ellipse cx="300" cy="300" rx="270" ry="118" fill="none" stroke="url(#og)" stroke-width="7" stroke-linecap="round" transform="rotate(-14 300 300)" stroke-dasharray="560 340"/><ellipse cx="300" cy="300" rx="226" ry="226" fill="none" stroke="#2f6fe0" stroke-opacity=".12" stroke-width="1.5" stroke-dasharray="2 8"/></svg>
+      <img class="hero__img" src="assets/images/cutouts/xw1-aeu.webp" width="800" height="900" alt="Falcon Eye 5MP solar 4G security camera" fetchpriority="high" decoding="async">
+      <span class="hero__chip"><i></i>5MP · Solar · 4G</span>
       <span class="hero__tag" id="heroTag"></span>
     </a>
 
