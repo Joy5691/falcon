@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* Bangla mode: load the Bangla font and translations before the page shows */(function(){try{if(localStorage.getItem("fe_lang")==="bn"){var d=document.documentElement;d.lang="bn";d.classList.add("i18n-wait");document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap"><script src="assets/js/i18n.js"><\/script>');setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})();</script>
+<title>Shop Security Cameras, Solar 4G Cameras & Kits | Falcon Eye</title>
+<meta name="description" content="Browse Falcon Eye indoor pan-tilt, dual and triple-lens outdoor PTZ, solar 4G and battery cameras, memory cards and bundle kits. Filter by partner, resolution, lenses, connection and power.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" sizes="283x283" href="assets/brand/falcon-icon.png"><link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg"><link rel="apple-touch-icon" href="assets/brand/falcon-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@96..125,600..900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="shop">
+<main id="main">
+  <section class="phead">
+    <div class="hero__grid"></div>
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg><span id="crumbCur">Shop</span></nav>
+      <div class="phead__partner" id="phPartner" hidden></div>
+      <h1 id="shopTitle" data-reveal>All security products</h1>
+      <p id="shopSub" data-reveal style="--d:.1s">Smart cameras, solar 4G cameras, memory cards and complete kits, all with warranty and installation support.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="shop">
+      <aside class="filters" id="filters" data-lenis-prevent aria-label="Product filters">
+        <div class="filters__head"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg> Filters</h3><button class="link-arrow" id="clearAll" style="font-size:13px">Clear all</button></div>
+        <div id="filterGroups"></div>
+        <button class="btn btn--block apply-filters" id="applyFilters">Show results</button>
+      </aside>
+      <div class="filters-scrim" id="filtersScrim"></div>
+
+      <div>
+        <div class="shop-cats" id="shopCats"></div>
+        <div class="toolbar">
+          <button class="btn btn--ghost btn--sm filter-open" id="openFilters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg> Filters</button>
+          <label class="select"><span class="sr-only">Sort by</span><select id="sortSel">
+            <option value="featured">Sort: Featured</option><option value="price-asc">Price: Low to high</option><option value="price-desc">Price: High to low</option><option value="rating">Top rated</option><option value="discount">Biggest discount</option><option value="popular">Most reviewed</option>
+          </select></label>
+          <div class="view-toggle" role="group" aria-label="View"><button class="is-active" data-view="grid" aria-label="Grid view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button><button data-view="list" aria-label="List view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button></div>
+        </div>
+        <div class="active-filters" id="activeFilters"></div>
+        <div class="products products--3" id="shopGrid"></div>
+      </div>
+    </div>
+
+    <section class="section--tight">
+      <div class="cta" data-reveal="scale">
+        <div style="display:grid;gap:14px"><span class="eyebrow" style="color:var(--orange)">Need help choosing?</span><h2 class="h-2">Send us a photo of your place on WhatsApp</h2><p>Our engineers will suggest camera positions and a complete price, free.</p></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn--accent btn--lg" href="kit-builder.html">Use Kit Builder</a><a class="btn btn--ghost-light btn--lg" id="shopWa" target="_blank" rel="noopener" href="#">WhatsApp us</a></div>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/shop.js" defer></script>
+</body>
+</html>

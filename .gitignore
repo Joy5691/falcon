@@ -1,0 +1,10 @@
+# Source files (PSD, raw photos/videos, the 3-hour music file): too large for GitHub and not used by the site
+_originals/
+
+# Local editor / tool settings
+.claude/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
