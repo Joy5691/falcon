@@ -391,13 +391,21 @@ $('#faqCall').insertAdjacentHTML('afterbegin', icon('phone'));
 
 /* ---------- Contact ---------- */
 $('#contactGrid').innerHTML = `
-  <a class="contact__card contact__card--office" href="${C.mapUrl}" target="_blank" rel="noopener">
-    <span class="ic">${icon('pin')}</span><small>${esc(C.officeLabel)}</small>
-    <b>${C.address.map(esc).join('<br>')}</b>
-    <span class="contact__sub">${icon('clock')} Office hours: ${esc(C.hours)}</span>
-    <span class="link-arrow">Open in Google Maps ${icon('arrow')}</span>
-    <svg class="contact__map" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10" stroke-linecap="round"><path d="M-10 60 410 30M-10 150 410 190M90 -10 130 230M260 -10 300 230"/></g><g fill="none" stroke="rgba(255,255,255,.06)" stroke-width="4"><path d="M-10 105 410 110M190 -10 205 230M330 -10 345 230"/></g><circle cx="205" cy="110" r="26" fill="rgba(252,168,48,.25)"><animate attributeName="r" values="18;34;18" dur="2.6s" repeatCount="indefinite"/></circle><circle cx="205" cy="110" r="9" fill="#fca830"/></svg>
-  </a>
+  <div class="contact__card contact__card--office">
+    <div class="omap" id="officeMap">
+      <iframe title="Map: ${esc(C.officeLabel)}, ${esc(C.address.join(', '))}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+        src="https://maps.google.com/maps?q=${encodeURIComponent(C.mapQuery || C.address.join(', '))}&z=${C.mapZoom || 17}&hl=${document.documentElement.lang === 'bn' ? 'bn' : 'en'}&output=embed"></iframe>    </div>
+    <div class="omap__info">
+      <span class="ic">${icon('pin')}</span>
+      <div class="omap__text"><small>${esc(C.officeLabel)}</small>
+        <b>${C.address.map(esc).join('<br>')}</b>
+        <span class="contact__sub">${icon('clock')} Office hours: ${esc(C.hours)}</span></div>
+      <div class="omap__btns">
+        <a class="btn btn--sm" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(C.mapQuery || C.address.join(', '))}" target="_blank" rel="noopener">${icon('pin')} Get directions</a>
+        <a class="btn btn--ghost btn--sm" href="${C.mapUrl}" target="_blank" rel="noopener">Open in Google Maps ${icon('arrow')}</a>
+      </div>
+    </div>
+  </div>
   <a class="contact__card" href="tel:${C.phoneRaw}"><span class="ic">${icon('phone')}</span><small>Call · WhatsApp · IMO</small><b>${esc(C.phone)}</b><span class="contact__sub">Tap to call</span></a>
   <a class="contact__card contact__card--wa" href="${waLink('Hello Falcon Eye, I want to know about security cameras.')}" target="_blank" rel="noopener"><span class="ic">${icon('wa')}</span><small>WhatsApp</small><b>Chat with us</b><span class="contact__sub">Usually replies within minutes</span></a>
   <div class="contact__card"><span class="ic">${icon('chat')}</span><small>WeChat ID</small><b>${esc(C.wechat)}</b><button class="contact__copy" data-copy="${esc(C.wechat)}">Copy ID</button></div>

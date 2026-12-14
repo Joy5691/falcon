@@ -1220,15 +1220,26 @@ a.contact__card:hover{transform:translateY(-4px);box-shadow:var(--sh-2);border-c
 .contact__sub{font-size:13px;color:var(--muted)}
 .contact__sub svg{width:14px;height:14px;flex:none}
 .contact__card--office .contact__sub{display:flex;align-items:center;gap:6px}
-.contact__card--office{grid-column:span 2;grid-row:span 2;min-height:340px;align-content:end;background:var(--blue-900);border-color:var(--blue-900);color:#fff}
-.contact__card--office::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,22,52,0) 15%,rgba(6,22,52,.94) 78%);z-index:1}
-.contact__card--office>*:not(.contact__map){position:relative;z-index:2}
-.contact__card--office .ic{background:var(--orange);color:var(--ink)}
-.contact__card--office small{color:var(--orange)}
-.contact__card--office b{color:#fff;font-size:clamp(20px,2vw,26px)}
-.contact__card--office .contact__sub{color:#a9b7d3}
-.contact__card--office .link-arrow{color:#fff;margin-top:6px}
-.contact__map{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+/* office card: a live Google map on top, address + actions below */
+.contact__card--office{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;gap:0;padding:0;min-height:400px;background:#fff}
+.contact__card--office:hover{transform:none}
+.contact__card.contact__card--office{padding:0}
+.omap{position:relative;flex:1 1 auto;min-height:clamp(260px,24vw,340px);background:#e8eef7 repeating-linear-gradient(45deg,transparent 0 14px,rgba(12,72,168,.04) 14px 28px);border-bottom:1px solid var(--line)}
+.omap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.omap__info{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:start;padding:20px 22px 22px}
+.omap__info .ic{grid-row:span 2;margin:0;background:var(--orange);color:var(--ink)}
+.omap__text{display:grid;gap:5px;min-width:0}
+.omap__text small{color:var(--blue)}
+.omap__text b{font-size:clamp(18px,1.6vw,22px)}
+.omap__btns{grid-column:2;display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.omap__btns .btn svg{width:16px;height:16px}
+@media (max-width:560px){
+  .omap{min-height:240px}
+  .omap__info{grid-template-columns:1fr;padding:18px}
+  .omap__info .ic{display:none}
+  .omap__btns{grid-column:1;display:grid;grid-template-columns:1fr 1fr}
+  .omap__btns .btn{padding-inline:12px}
+}
 .contact__card--wa .ic{background:#e6f7ed;color:#1a9e4b}
 .contact__card--mail a{font-weight:700;font-size:15px;color:var(--ink);overflow-wrap:anywhere;line-height:1.5;transition:color .2s}
 .contact__card--mail a:hover{color:var(--blue)}

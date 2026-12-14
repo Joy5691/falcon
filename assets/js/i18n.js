@@ -76,6 +76,7 @@ Corporate Office => কর্পোরেট অফিস
 Suite-8/A, 7th Floor, Noakhali Tower => স্যুট-8/A, 7ম তলা, নোয়াখালী টাওয়ার
 55/B Purana Paltan, Dhaka-1000 => 55/B পুরানা পল্টন, ঢাকা-1000
 Open in Google Maps => Google Maps-এ খুলুন
+Get directions => দিকনির্দেশনা
 Phone, WhatsApp & IMO => ফোন, হোয়াটসঅ্যাপ ও IMO
 Call · WhatsApp · IMO => কল · হোয়াটসঅ্যাপ · IMO
 WhatsApp => হোয়াটসঅ্যাপ

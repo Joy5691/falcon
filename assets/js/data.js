@@ -22,6 +22,10 @@ window.CONFIG = {
   officeLabel: 'Corporate Office',
   address: ['Suite-8/A, 7th Floor, Noakhali Tower', '55/B Purana Paltan, Dhaka-1000'],
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Noakhali+Tower+55%2FB+Purana+Paltan+Dhaka+1000',
+  /* live map on the Contact section (Google Maps, no API key needed). mapQuery is what the pin points at:
+     an address, a place name, or exact coordinates like '23.7339,90.4137' */
+  mapQuery: 'Noakhali Tower, 55/B Purana Paltan, Dhaka 1000',
+  mapZoom: 17,
   hours: 'Sat–Thu, 10am–8pm',      // SAMPLE: confirm office hours
   freeShippingOver: 5000,
   installPerCamera: 650,           // SAMPLE: installation price per camera
